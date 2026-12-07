@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<f:view>
+    <h:head>
+        <title><ui:insert name="title">JAT lab05</ui:insert></title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+              integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+              crossorigin="anonymous"/>
+        <script src="https://kit.fontawesome.com/8c1b7edae9.js" crossorigin="anonymous"/>
+    </h:head>
+    <h:body>
+        <header class="container d-flex justify-content-between align-items-center py-3">
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <h:link styleClass="nav-link #{activePage == 'index' ? 'active' : ''}" outcome="index">Home</h:link>
+                </li>
+                <li class="nav-item">
+                    <h:link styleClass="nav-link #{activePage == 'tricycle' ? 'active' : ''}" outcome="tricycle">Tricycle table</h:link>
+                </li>
+                <li class="nav-item">
+                    <h:link styleClass="nav-link #{activePage == 'children' ? 'active' : ''}" outcome="children">Children table</h:link>
+                </li>
+                <li class="nav-item">
+                    <h:link styleClass="nav-link #{activePage == 'persons' ? 'active' : ''}" outcome="persons">Person table</h:link>
+                </li>
+            </ul>
+            <ul class="nav nav-pills align-items-center">
+                <li class="nav-item">
+                    <h:panelGroup styleClass="navbar-text d-flex align-items-center gap-2"
+                                  rendered="#{loginController.loggedUser != null}">
+                        <i class="fa-solid fa-user"/>
+                        <span>#{loginController.loggedUser}</span>
+                        <span class="badge bg-secondary">#{loginController.role}</span>
+                    </h:panelGroup>
+                </li>
+                <li class="nav-item">
+                    <h:form rendered="#{loginController.loggedUser == null}">
+                        <h:commandLink styleClass="nav-link" action="#{loginController.login()}">LogIn</h:commandLink>
+                    </h:form>
+                </li>
+                <li class="nav-item">
+                    <h:form rendered="#{loginController.loggedUser != null}">
+                        <h:commandLink styleClass="nav-link" action="#{loginController.logout()}">LogOut</h:commandLink>
+                    </h:form>
+                </li>
+            </ul>
+        </header>
+
+        <ui:insert name="content"/>
+
+        <!--
+            Must stay AFTER ui:insert "content": a protected call inside the page content may
+            only add its FacesMessage while that content renders, so h:messages has to be
+            rendered later in the component tree to pick it up.
+        -->
+        <ui:include src="/WEB-INF/includes/securityMessages.xhtml"/>
+    </h:body>
+</f:view>
+</html>

@@ -1,0 +1,81 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                 xmlns="http://www.w3.org/1999/xhtml"
+                 xmlns:f="jakarta.faces.core"
+                 xmlns:h="jakarta.faces.html"
+                 xmlns:ui="jakarta.faces.facelets">
+    <ui:param name="activePage" value="tricycle"/>
+    <ui:define name="title">Tricycle table</ui:define>
+    <ui:define name="content">
+        <h:dataTable value="#{tricycleController.all}" var="t"
+                     styleClass="table table-bordered">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{t.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Version</f:facet>
+                #{t.version}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Main color</f:facet>
+                #{t.color}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Bell installed</f:facet>
+                <ui:fragment rendered="#{t.bell}">
+                    <i class="fas fa-bell"></i>
+                </ui:fragment>
+                <ui:fragment rendered="#{not t.bell}">
+                    <i class="far fa-bell-slash"></i>
+                </ui:fragment>
+            </h:column>
+            <h:column>
+                <f:facet name="header">Wheel diameter</f:facet>
+                #{t.wheelDiameter}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Owner</f:facet>
+                #{t.owner}
+            </h:column>
+            <h:column>
+                <h:form>
+                    <h:commandButton action="#{tricycleController.edit(t)}"
+                                     value="Edit"
+                                     styleClass="btn btn-primary"/>
+                    <h:commandButton action="#{tricycleController.delete(t)}"
+                                     value="Delete"
+                                     styleClass="btn btn-danger"/>
+                </h:form>
+            </h:column>
+        </h:dataTable>
+
+        <h:form>
+            <div class="row g-2 align-items-end mb-3">
+                <div class="col-auto">
+                    <h:outputLabel for="requestChild" value="Child" styleClass="form-label"/>
+                    <h:selectOneMenu id="requestChild" value="#{tricycleController.requestedChildId}"
+                                     styleClass="form-select">
+                        <f:selectItem itemValue="#{null}" itemLabel="Select child"/>
+                        <f:selectItems value="#{childController.allChildren}" var="c"
+                                       itemLabel="#{c.name} (#{c.id})" itemValue="#{c.id}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="col-auto">
+                    <h:outputLabel for="requestColor" value="Color" styleClass="form-label"/>
+                    <h:inputText id="requestColor" value="#{tricycleController.requestedColor}"
+                                 styleClass="form-control"/>
+                </div>
+                <div class="col-auto">
+                    <h:commandButton value="Produce new"
+                                     styleClass="btn btn-primary"
+                                     action="#{tricycleController.makeRequestToFactory()}">
+                    </h:commandButton>
+                </div>
+            </div>
+            <h:commandButton value="New"
+                             styleClass="btn btn-primary"
+                             action="#{tricycleController.newTricycle()}">
+            </h:commandButton>
+        </h:form>
+    </ui:define>
+</ui:composition>

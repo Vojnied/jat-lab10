@@ -1,0 +1,54 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                 xmlns:h="jakarta.faces.html"
+                 xmlns:ui="jakarta.faces.facelets">
+    <!--
+        Global (clientId == null) FacesMessages added by SecureInterceptor when a protected
+        call is silently skipped instead of thrown. Kept visually hidden here and turned into
+        a popup by the script below, so it uses a dedicated id and never mixes with the
+        per-form validation <h:messages/> used on the edit pages.
+    -->
+    <h:messages id="securityMessages" globalOnly="true" layout="list" styleClass="d-none"/>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var box = document.getElementById('securityMessages');
+            if (!box) {
+                return;
+            }
+            var items = box.querySelectorAll('li');
+            if (items.length === 0) {
+                return;
+            }
+
+            var popup = document.createElement('div');
+            popup.className = 'position-fixed top-0 start-50 translate-middle-x mt-3';
+            popup.style.zIndex = '1080';
+            popup.style.maxWidth = '90vw';
+
+            items.forEach(function (item) {
+                var alert = document.createElement('div');
+                alert.className = 'alert alert-danger shadow d-flex justify-content-between align-items-center mb-2';
+                alert.setAttribute('role', 'alert');
+
+                var text = document.createElement('span');
+                text.textContent = item.textContent;
+                alert.appendChild(text);
+
+                var close = document.createElement('button');
+                close.type = 'button';
+                close.className = 'btn-close ms-3';
+                close.setAttribute('aria-label', 'Close');
+                close.addEventListener('click', function () {
+                    alert.remove();
+                });
+                alert.appendChild(close);
+
+                popup.appendChild(alert);
+                setTimeout(function () {
+                    alert.remove();
+                }, 6000);
+            });
+
+            document.body.appendChild(popup);
+        });
+    </script>
+</ui:composition>
